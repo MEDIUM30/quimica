@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Presente para Raquel 🎁</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(to right, #ffe6f0, #e6f7ff);
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      overflow: hidden;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      position: relative;
+      z-index: 1;
+    }
+
+    .gift {
+      position: relative;
+      width: 150px;
+      height: 150px;
+      cursor: pointer;
+      margin: auto;
+      z-index: 2;
+    }
+
+    .lid {
+      position: absolute;
+      width: 150px;
+      height: 30px;
+      background-color: #ff66b2;
+      top: 0;
+      left: 0;
+      border-radius: 8px 8px 0 0;
+      transition: transform 0.5s ease;
+      z-index: 3;
+    }
+
+    .box {
+      width: 150px;
+      height: 120px;
+      background-color: #ff99cc;
+      position: absolute;
+      top: 30px;
+      border-radius: 0 0 8px 8px;
+      z-index: 2;
+    }
+
+    .click-text {
+      position: absolute;
+      top: 55%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 18px;
+      background: #ffffffdd;
+      padding: 6px 12px;
+      border-radius: 10px;
+      color: #d10074;
+      z-index: 4;
+      transition: opacity 0.3s ease;
+    }
+
+    .mensagem {
+      margin-top: 30px;
+      padding: 20px;
+      background-color: #fff0f5;
+      border: 2px dashed #ff66b2;
+      border-radius: 12px;
+      font-size: 20px;
+      color: #ff3399;
+      display: none;
+      animation: aparecer 1s ease forwards;
+      z-index: 3;
+    }
+
+    @keyframes aparecer {
+      0% {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .foto {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 8px;
+      animation: cair linear infinite, balancar 2s ease-in-out infinite alternate;
+      z-index: 0;
+    }
+
+    @keyframes cair {
+      from {
+        top: -100px;
+      }
+      to {
+        top: 110%;
+      }
+    }
+
+    @keyframes balancar {
+      0% {
+        transform: rotate(-10deg) translateX(-10px);
+      }
+      100% {
+        transform: rotate(10deg) translateX(10px);
+      }
+    }
+
+    @media (max-width: 500px) {
+      .gift {
+        width: 120px;
+        height: 120px;
+      }
+
+      .lid, .box {
+        width: 120px;
+      }
+
+      .mensagem {
+        font-size: 18px;
+      }
+
+      .foto {
+        width: 40px;
+        height: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="gift" onclick="abrirPresente()">
+      <div class="lid" id="lid"></div>
+      <div class="box"></div>
+      <p class="click-text" id="clickText">Clique no presente!</p>
+    </div>
+    <div class="mensagem" id="mensagem">
+      <p>🎉 PARABÉNS PELO 7 EM QUÍMICA 🎉<br>
+      VOCÊ É A MELHOR GAROTA DO MUNDO<br>
+      EU TE AMO 💖</p>
+    </div>
+  </div>
+
+  <!-- Imagens caindo (exemplo com emojis, pode trocar por imagens reais) -->
+  <img src="raq.jpg" class="foto" style="left: 5%; animation-duration: 8s;">
+  <img src="raq2.jpg" class="foto" style="left: 20%; animation-duration: 10s;">
+  <img src="raq3.jpg" class="foto" style="left: 40%; animation-duration: 9s;">
+  <img src="raq4.jpg" class="foto" style="left: 60%; animation-duration: 11s;">
+  <img src="zoi.jpg" class="foto" style="left: 80%; animation-duration: 7s;">
+
+  <script>
+    function abrirPresente() {
+      const tampa = document.getElementById('lid');
+      const msg = document.getElementById('mensagem');
+      const texto = document.getElementById('clickText');
+
+      tampa.style.transform = 'rotate(-45deg) translateY(-60px)';
+      msg.style.display = 'block';
+      texto.style.opacity = 0;
+    }
+  </script>
+</body>
+</html>
